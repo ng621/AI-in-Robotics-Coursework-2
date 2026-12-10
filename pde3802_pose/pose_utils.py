@@ -9,9 +9,7 @@ import cv2
 import numpy as np
 
 
-# ---------------------------------------------------------------------------
 # Calibration
-# ---------------------------------------------------------------------------
 def load_calibration(path):
     """Load the camera matrix K (3x3) and distortion coefficients.
 
@@ -24,9 +22,7 @@ def load_calibration(path):
     return K, dist
 
 
-# ---------------------------------------------------------------------------
 # Rotations
-# ---------------------------------------------------------------------------
 def rotation_matrix_to_quaternion(R):
     """3x3 rotation matrix -> quaternion (x, y, z, w), the order ROS uses."""
     R = np.asarray(R, dtype=np.float64)
@@ -83,9 +79,7 @@ def rvec_to_euler_deg(rvec):
     return np.degrees([roll, pitch, yaw])
 
 
-# ---------------------------------------------------------------------------
 # Pose estimation
-# ---------------------------------------------------------------------------
 def aruco_object_points(marker_length):
     """3D corners of a square marker, centred on the marker, z = 0.
 
@@ -148,9 +142,7 @@ def solve_keypoint_pose(model_pts, image_pts, kpt_conf, K, dist,
     return rvec, tvec, reprojection_error(obj, img, rvec, tvec, K, dist), int(keep.sum())
 
 
-# ---------------------------------------------------------------------------
 # Smoothing (optional)
-# ---------------------------------------------------------------------------
 class PoseSmoother:
     """Exponential moving average on position, normalised lerp on rotation.
 
@@ -176,9 +168,7 @@ class PoseSmoother:
         return self.t.copy(), self.q.copy()
 
 
-# ---------------------------------------------------------------------------
 # Images without cv_bridge
-# ---------------------------------------------------------------------------
 def fill_image_msg(msg, frame_bgr):
     """Copy an OpenCV BGR image into a sensor_msgs/Image message.
 
