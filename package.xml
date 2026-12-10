@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pde3802_pose</name>
+  <version>1.0.0</version>
+  <description>PDE3802 Assessment 2: detect 5 objects (2 ArUco-tagged, 3 colour-based), estimate their 3D poses and publish one TF frame per object for RViz.</description>
+  <maintainer email="NG621@live.mdx.ac.uk">PDE3802 Group</maintainer>
+  <license>MIT</license>
+
+  <!-- ROS runtime dependencies (OpenCV/NumPy/PyYAML come from the Docker image) -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
