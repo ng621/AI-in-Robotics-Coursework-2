@@ -1,0 +1,58 @@
+# Colour-based pose estimation for the 3 objects WITHOUT ArUco tags.
+#
+#
+# For each object:
+#   frame      - TF frame name (lowercase, unique; must match what pose_node publishes)
+#   face_w_m   - width of the coloured face the camera sees, in METRES (longer edge)
+#   face_h_m   - height of that face, in METRES (shorter edge)
+#   depth_m    - box depth (front-to-back). Used to put the TF frame at the box CENTRE
+#                instead of on the front face. Set 0.0 to keep the frame on the face.
+#   hsv        - one or more [lowH, lowS, lowV, highH, highS, highV] ranges.
+#                OpenCV hue runs 0-179. Red wraps around 0, so it needs TWO ranges.
+#                Get the numbers with tools/hsv_tuner.py under the demo lighting.
+#
+# The values below are placeholders. Replace them with your measured sizes and tuned ranges.
+
+camera:
+  calib_file: calib.npz        # K and dist at 640x480 (from Part B of the Week 11 lab)
+  width: 640
+  height: 480
+
+detection:
+  min_area_px: 800           # ignore blobs smaller than this (noise, far-away objects)
+  min_fill_ratio: 0.75         # contour area / fitted rectangle area; rejects irregular blobs
+  blur_ksize: 5                # Gaussian blur before thresholding (odd number)
+  morph_ksize: 5               # open/close kernel to clean the mask
+  aspect_tolerance: 0.4        # blob long/short ratio may differ from the real face by +-40%
+                               # (allows tilt; rejects square ArUco tags). 0 = off
+  smoothing_alpha: 0.5        # 0 = no smoothing, closer to 1 = smoother but laggier TF
+
+objects:
+  # Matchbox: red front face 11.5 x 6.5 cm (the large face), 3 cm deep
+  match_box:
+    frame: match_box
+    face_w_m: 0.115
+    face_h_m: 0.065
+    depth_m: 0.030
+    hsv:                                 # red wraps around hue 0: two ranges
+      - [0, 120, 70, 8, 255, 255]
+      - [170, 120, 70, 179, 255, 255]
+
+  # Tea box: BLACK, detected by darkness. Needs a light (white paper) background
+  # and nothing else dark in view. 14 x 6 cm front face, 5 cm deep
+  tea_box:
+    frame: tea_box
+    face_w_m: 0.140
+    face_h_m: 0.060
+    depth_m: 0.050
+    hsv:
+      - [0, 0, 0, 179, 255, 60]          # "anything dark": tune V high (60) on the Pi
+
+  # Green juice box: front face 20 x 7 cm, 5.5 cm deep
+  juice_box:
+    frame: juice_box
+    face_w_m: 0.200
+    face_h_m: 0.070
+    depth_m: 0.055
+    hsv:
+      - [40, 80, 60, 80, 255, 255]       # green placeholder: tune with hsv_tuner.py
