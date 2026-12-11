@@ -1,0 +1,57 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+    Tree Height: 400
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Plane: XY
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Color: 160; 160; 164
+      Alpha: 0.5
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Show Axes: true
+      Show Arrows: true
+      Marker Scale: 0.3
+      Update Interval: 0
+      Frame Timeout: 2
+      Frames:
+        All Enabled: true
+  Enabled: true
+  Global Options:
+    # Must match the parent frame pose_node uses for the camera (agree this with Member 1)
+    Fixed Frame: camera_link
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: <Fixed Frame>
+      Distance: 1.5
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.5
+      Pitch: -0.6
+      Yaw: 3.6
+    Saved: ~
+Window Geometry:
+  Height: 800
+  Width: 1200
