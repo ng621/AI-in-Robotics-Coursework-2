@@ -1,9 +1,7 @@
 #test_colour_detector.py - check the colour detector WITHOUT ROS.
-
 #Live from the camera (needs a display):
 #    python3 test_colour_detector.py --config ../config/colour_objects.yaml \
-#        --calib ../config/calib.npz --device 0
-
+#        --calib ../config/calib.npz --device 
 #On saved images (no display needed, writes *_pose.jpg next to each image):
 #    python3 test_colour_detector.py --config ../config/colour_objects.yaml \
 #        --calib ../config/calib.npz img1.jpg img2.jpg
@@ -19,7 +17,7 @@ import sys
 import cv2
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pde3802_pose.colour.colour_detector import ColourPoseDetector  # noqa: E402
+from pde3802_pose.colour_detector import ColourPoseDetector  # noqa: E402
 
 
 def report(dets):
