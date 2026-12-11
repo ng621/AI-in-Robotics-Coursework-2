@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 1. Convert the frame to HSV and threshold it with each object's colour range(s).
 2. Clean the mask with morphology, then take the largest contour.
