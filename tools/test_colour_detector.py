@@ -20,6 +20,7 @@ import cv2
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from pde3802_pose.colour_detector import ColourPoseDetector  # noqa: E402
+from calibrate_camera import find_camera, open_camera  # noqa: E402  (same tools folder)
 
 
 def report(dets):
@@ -35,7 +36,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--calib", default=None)
-    ap.add_argument("--device", type=int, default=0)
+    ap.add_argument("--device", default=None, help="camera path or index (default: auto)")
     ap.add_argument("images", nargs="*")
     args = ap.parse_args()
 
@@ -55,9 +56,8 @@ def main():
             cv2.imwrite(out, det.draw(img, dets))
         return
 
-    cap = cv2.VideoCapture(args.device)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    device = find_camera() if args.device is None else (int(args.device) if args.device.isdigit() else args.device)
+    cap = open_camera(device, 640, 480)
     if not cap.isOpened():
         raise SystemExit("Cannot open camera")
     n = 0

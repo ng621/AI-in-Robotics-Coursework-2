@@ -13,6 +13,8 @@ import time
 import cv2
 import numpy as np
 
+from calibrate_camera import find_camera, open_camera  # same tools folder: finds the USB camera by its fixed name
+
 WIN = "controls"
 
 
@@ -22,14 +24,13 @@ def nothing(_):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--device", type=int, default=0)
+    ap.add_argument("--device", default=None, help="camera path or index (default: auto)")
     ap.add_argument("--width", type=int, default=640)
     ap.add_argument("--height", type=int, default=480)
     args = ap.parse_args()
 
-    cap = cv2.VideoCapture(args.device)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+    device = find_camera() if args.device is None else (int(args.device) if args.device.isdigit() else args.device)
+    cap = open_camera(device, args.width, args.height)
     if not cap.isOpened():
         raise SystemExit(f"Cannot open camera {args.device}. Check ls /dev/video* "
                          "and stop anything else using the camera.")
