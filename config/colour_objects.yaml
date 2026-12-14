@@ -1,3 +1,5 @@
+
+
 # Colour-based pose estimation for the 3 objects WITHOUT ArUco tags.
 #
 #
@@ -55,4 +57,8 @@ objects:
     face_h_m: 0.070
     depth_m: 0.055
     hsv:
-      - [40, 80, 60, 80, 255, 255]       # green placeholder: tune with hsv_tuner.py
+      - [22, 80, 35, 42, 255, 255]       # tuned on the Pi webcam, Rugani box
+
+
+
+
