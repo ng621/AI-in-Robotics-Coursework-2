@@ -19,7 +19,7 @@ import sys
 import cv2
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pde3802_pose.colour.colour_detector import ColourPoseDetector  # noqa: E402
+from pde3802_pose.colour_detector import ColourPoseDetector  # noqa: E402
 
 
 def report(dets):
