@@ -32,7 +32,7 @@ objects:
     face_h_m: 0.065
     depth_m: 0.030
     hsv:
-      - [0, 100, 100, 179, 255, 255]
+      - [0, 100, 70, 179, 255, 255]
 
   # Controller box (black Flydigi box): anything darker than V 95, so keep the monitor,
   # cables and dark clothing out of view. 17.5 x 12.6 cm front face, 8 cm deep
