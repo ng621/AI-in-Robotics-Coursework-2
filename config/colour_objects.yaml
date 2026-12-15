@@ -1,7 +1,4 @@
-
-
 # Colour-based pose estimation for the 3 objects WITHOUT ArUco tags.
-#
 #
 # For each object:
 #   frame      - TF frame name (lowercase, unique; must match what pose_node publishes)
@@ -10,55 +7,48 @@
 #   depth_m    - box depth (front-to-back). Used to put the TF frame at the box CENTRE
 #                instead of on the front face. Set 0.0 to keep the frame on the face.
 #   hsv        - one or more [lowH, lowS, lowV, highH, highS, highV] ranges.
-#                OpenCV hue runs 0-179. Red wraps around 0, so it needs TWO ranges.
-#                Get the numbers with tools/hsv_tuner.py under the demo lighting.
-#
-# The values below are placeholders. Replace them with your measured sizes and tuned ranges.
+#                OpenCV hue runs 0-179. Tuned with tools/hsv_tuner.py on the Pi webcam.
 
 camera:
-  calib_file: calib.npz        # K and dist at 640x480 (from Part B of the Week 11 lab)
+  calib_file: calib.npz        # K and dist at 640x480
   width: 640
   height: 480
 
 detection:
-  min_area_px: 800           # ignore blobs smaller than this (noise, far-away objects)
+  min_area_px: 800             # ignore blobs smaller than this (noise, far-away objects)
   min_fill_ratio: 0.75         # contour area / fitted rectangle area; rejects irregular blobs
   blur_ksize: 5                # Gaussian blur before thresholding (odd number)
   morph_ksize: 5               # open/close kernel to clean the mask
-  aspect_tolerance: 0.4        # blob long/short ratio may differ from the real face by +-40%
-                               # (allows tilt; rejects square ArUco tags). 0 = off
-  smoothing_alpha: 0.5        # 0 = no smoothing, closer to 1 = smoother but laggier TF
+  aspect_tolerance: 0.25       # blob long/short ratio may differ from the real face by +-25%:
+                               # keeps the match box (1.8:1) and juice box (2.9:1) apart
+  smoothing_alpha: 0.5         # 0 = no smoothing, closer to 1 = smoother but laggier TF
 
 objects:
-  # Matchbox: red front face 11.5 x 6.5 cm (the large face), 3 cm deep
+  # Match box: 11.5 x 6.5 cm front face, 3 cm deep. Wide hue range, so V low is kept
+  # above the tea box's V high (87) and the shape check rejects the juice box.
   match_box:
     frame: match_box
     face_w_m: 0.115
     face_h_m: 0.065
     depth_m: 0.030
-    hsv:                                 # red wraps around hue 0: two ranges
-      - [0, 120, 70, 8, 255, 255]
-      - [170, 120, 70, 179, 255, 255]
-
-  # Tea box: BLACK, detected by darkness. Needs a light (white paper) background
-  # and nothing else dark in view. 14 x 6 cm front face, 5 cm deep
-  tea_box:
-    frame: tea_box
-    face_w_m: 0.140
-    face_h_m: 0.060
-    depth_m: 0.050
     hsv:
-      - [0, 0, 0, 179, 255, 60]          # "anything dark": tune V high (60) on the Pi
+      - [0, 100, 100, 179, 255, 255]
 
-  # Green juice box: front face 20 x 7 cm, 5.5 cm deep
+  # Controller box (black Flydigi box): anything darker than V 95, so keep the monitor,
+  # cables and dark clothing out of view. 17.5 x 12.6 cm front face, 8 cm deep
+  controller_box:
+    frame: controller_box
+    face_w_m: 0.175
+    face_h_m: 0.126
+    depth_m: 0.080
+    hsv:
+      - [0, 0, 0, 179, 255, 95]
+
+  # Juice box (Rugani, yellow-green): 20 x 7 cm front face, 5.5 cm deep
   juice_box:
     frame: juice_box
     face_w_m: 0.200
     face_h_m: 0.070
     depth_m: 0.055
     hsv:
-      - [22, 80, 35, 42, 255, 255]       # tuned on the Pi webcam, Rugani box
-
-
-
-
+      - [22, 80, 35, 42, 255, 255]
