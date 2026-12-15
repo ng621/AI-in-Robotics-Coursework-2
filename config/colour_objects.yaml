@@ -21,7 +21,7 @@ detection:
   morph_ksize: 5               # open/close kernel to clean the mask
   aspect_tolerance: 0.25       # blob long/short ratio may differ from the real face by +-25%:
                                # keeps the match box (1.8:1) and juice box (2.9:1) apart
-  smoothing_alpha: 0.5         # 0 = no smoothing, closer to 1 = smoother but laggier TF
+  smoothing_alpha: 0.7         # 0 = no smoothing, closer to 1 = smoother but laggier TF
 
 objects:
   # Match box: 11.5 x 6.5 cm front face, 3 cm deep. Wide hue range, so V low is kept
